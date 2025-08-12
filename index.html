@@ -1,0 +1,300 @@
+
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>วิเคราะห์แนวโน้มปริมาณการใช้เหรียญกษาปณ์หมุนเวียน (2558-2573)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-annotation/dist/chartjs-plugin-annotation.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Sarabun', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 p-4 sm:p-6 md:p-8">
+    <div class="max-w-7xl mx-auto bg-white rounded-2xl shadow-lg p-6 md:p-8">
+
+        <!-- Header -->
+        <header class="mb-6 border-b pb-4">
+            <h1 class="text-2xl md:text-3xl font-bold text-gray-800 text-center">วิเคราะห์แนวโน้มปริมาณการใช้เหรียญกษาปณ์หมุนเวียน (2558-2573)</h1>
+        </header>
+
+        <!-- Chart Section -->
+        <div class="mb-8">
+            <div class="bg-gray-50 p-4 rounded-xl shadow-inner relative">
+                <canvas id="coinOverallChart" style="height: 500px;"></canvas>
+            </div>
+        </div>
+        
+        <!-- Executive Summary -->
+        <div class="bg-white border-t-4 border-indigo-600 p-6 rounded-b-lg shadow-md mb-8">
+            <h2 class="font-bold text-xl text-indigo-800 mb-3">แนวโน้มความต้องการเหรียญ</h2>
+            <p class="text-gray-700">
+                การวิเคราะห์ล่าสุดชี้ให้เห็นถึงการเปลี่ยนแปลงเชิงโครงสร้างที่สำคัญ โดยคาดการณ์ว่าในอนาคตจะมีเพียง <strong>เหรียญ 1 บาท</strong> ที่ยังคงมีแนวโน้มความต้องการเพิ่มขึ้น ในขณะที่เหรียญชนิดราคาอื่น ๆ ทั้งหมด รวมถึง <strong>เหรียญ 10 บาท และ 5 บาท</strong> จะมีแนวโน้มความต้องการลดลง ซึ่งเป็นการตอกย้ำถึงการเปลี่ยนผ่านสู่สังคมดิจิทัลที่ส่งผลกระทบต่อทุกชนิดราคา ยกเว้นเหรียญที่จำเป็นที่สุดสำหรับธุรกรรมเงินสดในชีวิตประจำวัน
+            </p>
+        </div>
+
+        <!-- Analysis Section -->
+        <div>
+            <h2 class="text-xl md:text-2xl font-bold text-gray-800 mb-4">บทวิเคราะห์ภาพรวม</h2>
+            <div class="space-y-6">
+
+                <!-- Analysis Table Section -->
+                <div class="border border-gray-200 rounded-lg p-4 md:p-6">
+                    <h3 class="font-bold text-lg text-gray-800 mb-3">วิเคราะห์แนวโน้มรายช่วงเวลา</h3>
+                    <p class="text-gray-600 mb-4">
+                        เพื่อให้เห็นภาพการเปลี่ยนแปลงที่ชัดเจนยิ่งขึ้น ได้แบ่งการวิเคราะห์อัตราการเติบโตเฉลี่ยต่อปี (CAGR) ออกเป็น 3 ช่วงเวลาสำคัญ โดยใช้ปีฐานที่แตกต่างกันเพื่อสะท้อนจุดเปลี่ยนได้อย่างแม่นยำ:
+                    </p>
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full w-full divide-y divide-gray-200">
+                            <thead class="bg-gray-100">
+                                <tr>
+                                    <th scope="col" class="px-4 py-3 text-left text-sm font-semibold text-gray-700">ชนิดเหรียญ</th>
+                                    <th scope="col" class="px-4 py-3 text-center text-sm font-semibold text-gray-700">ช่วงที่ 1: ก่อน COVID-19<br>(ฐานปี 2558)</th>
+                                    <th scope="col" class="px-4 py-3 text-center text-sm font-semibold text-gray-700">ช่วงที่ 2: COVID-19 และฟื้นตัว<br>(ฐานปี 2562)</th>
+                                    <th scope="col" class="px-4 py-3 text-center text-sm font-semibold text-gray-700">ช่วงที่ 3: คาดการณ์อนาคต<br>(ฐานปี 2567)</th>
+                                </tr>
+                            </thead>
+                            <tbody class="bg-white divide-y divide-gray-200">
+                                <tr class="hover:bg-gray-50">
+                                    <td class="px-4 py-3 whitespace-nowrap font-medium text-gray-900">10 บาท</td>
+                                    <td class="px-4 py-3 whitespace-nowrap text-center font-semibold text-green-600">+4.10%</td>
+                                    <td class="px-4 py-3 whitespace-nowrap text-center font-semibold text-green-600">+0.83%</td>
+                                    <td class="px-4 py-3 whitespace-nowrap text-center font-semibold text-red-600">-0.30%</td>
+                                </tr>
+                                <tr class="hover:bg-gray-50">
+                                    <td class="px-4 py-3 whitespace-nowrap font-medium text-gray-900">5 บาท</td>
+                                    <td class="px-4 py-3 whitespace-nowrap text-center font-semibold text-green-600">+7.42%</td>
+                                    <td class="px-4 py-3 whitespace-nowrap text-center font-semibold text-red-600">-0.71%</td>
+                                    <td class="px-4 py-3 whitespace-nowrap text-center font-semibold text-red-600">-0.96%</td>
+                                </tr>
+                                <tr class="hover:bg-gray-50">
+                                    <td class="px-4 py-3 whitespace-nowrap font-medium text-gray-900">2 บาท</td>
+                                    <td class="px-4 py-3 whitespace-nowrap text-center font-semibold text-green-600">+2.42%</td>
+                                    <td class="px-4 py-3 whitespace-nowrap text-center font-semibold text-red-600">-9.74%</td>
+                                    <td class="px-4 py-3 whitespace-nowrap text-center font-semibold text-red-600">-7.65%</td>
+                                </tr>
+                                <tr class="hover:bg-gray-50">
+                                    <td class="px-4 py-3 whitespace-nowrap font-medium text-gray-900">1 บาท</td>
+                                    <td class="px-4 py-3 whitespace-nowrap text-center font-semibold text-green-600">+4.63%</td>
+                                    <td class="px-4 py-3 whitespace-nowrap text-center font-semibold text-green-600">+0.65%</td>
+                                    <td class="px-4 py-3 whitespace-nowrap text-center font-semibold text-green-600">+2.21%</td>
+                                </tr>
+                                <tr class="hover:bg-gray-50">
+                                    <td class="px-4 py-3 whitespace-nowrap font-medium text-gray-900">50 สตางค์</td>
+                                    <td class="px-4 py-3 whitespace-nowrap text-center font-semibold text-red-600">-3.19%</td>
+                                    <td class="px-4 py-3 whitespace-nowrap text-center font-semibold text-red-600">-7.45%</td>
+                                    <td class="px-4 py-3 whitespace-nowrap text-center font-semibold text-red-600">-1.71%</td>
+                                </tr>
+                                <tr class="hover:bg-gray-50">
+                                    <td class="px-4 py-3 whitespace-nowrap font-medium text-gray-900">25 สตางค์</td>
+                                    <td class="px-4 py-3 whitespace-nowrap text-center font-semibold text-red-600">-5.55%</td>
+                                    <td class="px-4 py-3 whitespace-nowrap text-center font-semibold text-red-600">-4.71%</td>
+                                    <td class="px-4 py-3 whitespace-nowrap text-center font-semibold text-red-600">-0.62%</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <!-- Textual Analysis of Periods -->
+                    <div class="mt-6 space-y-4">
+                        <div>
+                            <h4 class="font-bold text-md text-gray-800">การวิเคราะห์อัตราเติบโตของเหรียญกษาปณ์แต่ละชนิดราคาใน 3 ช่วงเวลา:</h4>
+                            <ul class="list-disc list-inside text-gray-700 space-y-2 mt-2">
+                                <li><strong>ช่วงที่ 1 (2558-2562): ยุคเติบโตก่อนการเปลี่ยนแปลง</strong> <br>เป็นช่วงที่เหรียญมูลค่าสูง (1, 5, 10 บาท) และเหรียญ 2 บาท มีความต้องการเพิ่มขึ้นอย่างต่อเนื่อง โดยเหรียญ 5 บาทมีอัตราเติบโตสูงที่สุด สะท้อนถึงเศรษฐกิจที่ยังพึ่งพาเงินสดในระดับสูง ในขณะที่เหรียญสตางค์เริ่มมีแนวโน้มความต้องการลดลงแล้ว</li>
+                                <li><strong>ช่วงที่ 2 (2563-2567): จุดเปลี่ยนสู่ดิจิทัลและผลกระทบ</strong> <br>ผลกระทบจาก COVID-19 และนโยบายดิจิทัลของภาครัฐทำให้เกิดการเปลี่ยนแปลงอย่างรุนแรง เหรียญ 5 บาท กลับมามีแนวโน้มความต้องการลดลงเป็นครั้งแรก เช่นเดียวกับเหรียญ 2 บาท และเหรียญสตางค์ที่ลดลงอย่างต่อเนื่องและรุนแรงขึ้น มีเพียงเหรียญ 10 บาท และ 1 บาท ที่ยังเติบโตได้ แต่ในอัตราที่ชะลอลงอย่างมาก</li>
+                                <li><strong>ช่วงที่ 3 (2568-2573): อนาคตที่เหรียญ 1 บาทเป็นแกนหลัก</strong> <br>คาดการณ์ว่าเหรียญ 1 บาท จะเป็นเหรียญชนิดราคาเดียวที่ยังคงเติบโตได้ ในขณะที่เหรียญมูลค่าสูงอย่าง 10 บาท และ 5 บาท จะเริ่มมีแนวโน้มความต้องการลดลงเป็นครั้งแรกในภาพรวมระยะยาว สะท้อนให้เห็นว่าเหรียญ 1 บาทจะกลายเป็นรากฐานที่สำคัญที่สุดของระบบเงินสด ส่วนเหรียญชนิดราคาอื่น ๆ จะลดบทบาทลงอย่างชัดเจน</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Causal Analysis -->
+                <div class="border border-gray-200 rounded-lg p-6">
+                    <h3 class="font-bold text-lg text-gray-800 mb-3">การวิเคราะห์สาเหตุความต้องการใช้เหรียญในช่วงจุดเปลี่ยน (2561-2563)</h3>
+                    <p class="text-gray-600 mb-4">ความผันผวนอย่างรุนแรงในช่วง 3 ปีนี้ไม่ได้เกิดขึ้นโดยบังเอิญ แต่มีปัจจัยขับเคลื่อนที่สำคัญจากนโยบายของภาครัฐดังนี้:</p>
+                    <div class="space-y-4">
+                        <div>
+                            <h4 class="font-bold text-md text-red-700">ปี 2561: จุดสูงสุดของอุปสงค์ (Peak Demand) จากนโยบายประชารัฐ</h4>
+                            <p class="text-gray-700 ml-4">การขยายตัวของเศรษฐกิจฐานรากและการท่องเที่ยว ประกอบกับนโยบาย <strong>"บัตรสวัสดิการแห่งรัฐ"</strong> ที่ยังเน้นการใช้จ่ายผ่านเงินสดในระยะแรก ทำให้ความต้องการใช้เหรียญทุกชนิดราคา โดยเฉพาะเหรียญมูลค่าต่ำสำหรับเงินทอน พุ่งขึ้นสูงสุด ถือเป็น "จุดอิ่มตัว" ก่อนการเปลี่ยนแปลงครั้งใหญ่</p>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-md text-blue-700">ปี 2562: การเริ่มต้นของช่วงเปลี่ยนผ่าน (Transition Period) สู่ดิจิทัล</h4>
+                            <p class="text-gray-700 ml-4">อุปสงค์เริ่มชะลอตัวลงจากการผลักดันนโยบายเศรษฐกิจดิจิทัล โครงการ <strong>"ชิมช้อปใช้"</strong> ผ่าน <strong>แอปพลิเคชัน "เป๋าตัง"</strong> ได้สร้างความคุ้นเคยกับการชำระเงินแบบ QR Code ให้กับประชาชนและร้านค้าขนาดเล็ก ซึ่งเป็นจุดเริ่มต้นของการเปลี่ยนแปลงพฤติกรรมในวงกว้าง</p>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-md text-yellow-700">ปี 2563: ตัวเร่งสู่สังคมดิจิทัล (Digital Catalyst) จากวิกฤต COVID-19</h4>
+                            <p class="text-gray-700 ml-4">การระบาดของ COVID-19 กลายเป็นตัวเร่งที่สำคัญที่สุด มาตรการเยียวยาของภาครัฐ เช่น <strong>"เราไม่ทิ้งกัน"</strong> และ <strong>"คนละครึ่ง"</strong> ที่จ่ายเงินตรงเข้าสู่ระบบดิจิทัล ได้ผลักดันให้เกิดการเปลี่ยนแปลงพฤติกรรมสู่การชำระเงินแบบไร้สัมผัสอย่างก้าวกระโดด ส่งผลให้ความต้องการใช้เหรียญลดลงอย่างฉับพลันและรุนแรง ถือเป็น <strong>"จุดแตกหักเชิงโครงสร้าง" (Structural Break)</strong> ของการใช้เงินสด</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Recommendations -->
+                <div class="bg-gray-800 text-white p-6 rounded-lg shadow-lg">
+                    <h3 class="font-bold text-lg text-yellow-300 mb-3">ข้อเสนอเชิงนโยบายสำหรับอนาคต</h3>
+                     <ol class="list-decimal list-inside space-y-3">
+                        <li><strong>จัดลำดับความสำคัญการผลิต:</strong> มุ่งเน้นการผลิตเชิงรุก (Proactive Production) ไปที่เหรียญ <strong>1 บาท, 5 บาท และ 10 บาท</strong> โดยใช้แบบจำลองคาดการณ์อุปสงค์เป็นหลัก เพื่อสร้างความมั่นคงและรองรับการเติบโตทางเศรษฐกิจ</li>
+                        <li><strong>ศึกษาและทบทวนบทบาทเหรียญ 2 บาท:</strong> จากแนวโน้มที่หดตัวรุนแรงที่สุด ควรมีการศึกษาอย่างจริงจังถึงสาเหตุ (เช่น ความสับสนกับเหรียญอื่น) และพิจารณา <strong>"ยุติการผลิตในระยะกลาง" (Mid-term Sunsetting)</strong> เพื่อลดต้นทุนและความซ้ำซ้อนในระบบ</li>
+                        <li><strong>วางแผนยกเลิกเหรียญสตางค์ (25, 50 สตางค์):</strong> จัดทำ <strong>"โรดแมปการยกเลิก" (Phase-out Roadmap)</strong> ที่ชัดเจนภายใน 3-5 ปีข้างหน้า เพื่อลดภาระการบริหารจัดการและสอดรับกับพฤติกรรมการใช้จ่ายที่ไม่ต้องการเศษสตางค์อีกต่อไป</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const ctx = document.getElementById('coinOverallChart').getContext('2d');
+        
+        const overallLabels = ['2558', '2559', '2560', '2561', '2562', '2563', '2564', '2565', '2566', '2567', '2568', '2569', '2570', '2571', '2572', '2573'];
+        
+        const historicalData = {
+            '10B': [235.81, 256.16, 225.98, 313.83, 276.99, 241.67, 214.54, 229.41, 255.99, 288.72],
+            '5B':  [373.78, 426.41, 406.71, 526.37, 497.10, 385.11, 328.68, 363.50, 429.24, 479.99],
+            '2B':  [178.43, 216.97, 428.64, 327.10, 196.40, 165.25, 129.90, 114.72, 131.57, 118.14],
+            '1B':  [1206.20,1205.18,1378.32,1407.01,1446.52,1289.87,1149.21,1324.77,1573.32,1494.30],
+            '50S': [139.98, 137.57, 113.53, 178.82, 122.99, 88.09,  75.26,  80.53,  80.83,  83.31],
+            '25S': [298.63, 262.86, 179.76, 291.57, 237.95, 186.24, 160.74, 178.63, 169.43, 186.89]
+        };
+
+        const forecastData = {
+            '10B': [267.3, 270.6, 273.8, 277.1, 280.4, 283.7],
+            '5B':  [434.6, 438.3, 442.1, 445.8, 449.6, 453.3],
+            '2B':  [108.9, 102.0,  95.1,  88.2,  81.3,  74.4],
+            '1B':  [1558.1,1587.2,1616.4,1645.5,1674.7,1703.8],
+            '50S': [82.4,  80.9,  79.5,  78.1,  76.6,  75.2],
+            '25S': [192.7, 190.2, 187.6, 185.1, 182.6, 180.1]
+        };
+
+        const createDataset = (label, color, dataHist, dataFcst, borderWidth = 2) => {
+            return {
+                label: label,
+                data: [...dataHist, ...dataFcst],
+                borderColor: color,
+                backgroundColor: color,
+                tension: 0.1,
+                borderWidth: borderWidth,
+                pointRadius: (context) => (context.dataIndex < dataHist.length ? 3 : 2),
+                pointHoverRadius: 6,
+                borderDash: (context) => (context.dataIndex >= dataHist.length - 1 ? [5, 5] : []),
+            };
+        };
+
+        const coinOverallChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: overallLabels,
+                datasets: [
+                    createDataset('เหรียญ 1 บาท', '#4f46e5', historicalData['1B'], forecastData['1B'], 3),
+                    createDataset('เหรียญ 5 บาท', '#16a34a', historicalData['5B'], forecastData['5B'], 3),
+                    createDataset('เหรียญ 10 บาท', '#f59e0b', historicalData['10B'], forecastData['10B'], 2.5),
+                    createDataset('เหรียญ 2 บาท', '#dc2626', historicalData['2B'], forecastData['2B'], 2),
+                    createDataset('เหรียญ 25 สตางค์', '#64748b', historicalData['25S'], forecastData['25S'], 2),
+                    createDataset('เหรียญ 50 สตางค์', '#94a3b8', historicalData['50S'], forecastData['50S'], 2)
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: false,
+                        title: {
+                            display: true,
+                            text: 'ปริมาณ (ล้านเหรียญ)',
+                            font: { size: 14, family: 'Sarabun', weight: 'bold' }
+                        }
+                    },
+                    x: {
+                        title: {
+                            display: true,
+                            text: 'ปีงบประมาณ',
+                            font: { size: 14, family: 'Sarabun', weight: 'bold' }
+                        }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        position: 'top',
+                        labels: { font: { family: 'Sarabun' } }
+                    },
+                    title: {
+                        display: true,
+                        text: 'ภาพรวมปริมาณการใช้เหรียญกษาปณ์: อดีตและอนาคต (2558-2573)',
+                        font: { size: 18, family: 'Sarabun', weight: 'bold' },
+                        padding: { top: 10, bottom: 20 }
+                    },
+                    tooltip: {
+                        mode: 'index',
+                        intersect: false,
+                        callbacks: {
+                            label: function(context) {
+                                let label = context.dataset.label || '';
+                                if (label) { label += ': '; }
+                                if (context.parsed.y !== null) {
+                                    const period = context.dataIndex < 10 ? '(ข้อมูลจริง)' : '(คาดการณ์)';
+                                    label += context.parsed.y.toFixed(2) + ` ล้านเหรียญ ${period}`;
+                                }
+                                return label;
+                            }
+                        }
+                    },
+                    annotation: {
+                        annotations: {
+                            period1: {
+                                type: 'box',
+                                xMin: '2558',
+                                xMax: '2562',
+                                backgroundColor: 'rgba(59, 130, 246, 0.05)',
+                                borderColor: 'rgba(59, 130, 246, 0.2)',
+                                borderWidth: 1,
+                            },
+                             period2: {
+                                type: 'box',
+                                xMin: '2563',
+                                xMax: '2567',
+                                backgroundColor: 'rgba(234, 179, 8, 0.05)',
+                                borderColor: 'rgba(234, 179, 8, 0.2)',
+                                borderWidth: 1,
+                            },
+                             period3: {
+                                type: 'box',
+                                xMin: '2568',
+                                xMax: '2573',
+                                backgroundColor: 'rgba(139, 92, 246, 0.05)',
+                                borderColor: 'rgba(139, 92, 246, 0.2)',
+                                borderWidth: 1,
+                            },
+                            forecastLine: {
+                                type: 'line',
+                                xMin: '2567',
+                                xMax: '2567',
+                                borderColor: 'rgba(107, 114, 128, 0.7)',
+                                borderWidth: 2,
+                                borderDash: [6, 6],
+                                label: {
+                                    content: 'จุดเปลี่ยนสู่การคาดการณ์',
+                                    display: true,
+                                    position: 'start',
+                                    font: { family: 'Sarabun', size: 10},
+                                    backgroundColor: 'rgba(255, 255, 255, 0.5)',
+                                    color: '#4b5563',
+                                    yAdjust: -15
+                                }
+                            }
+                        }
+                    }
+                },
+                interaction: {
+                    mode: 'index',
+                    intersect: false,
+                },
+            }
+        });
+    </script>
+</body>
+</html>
